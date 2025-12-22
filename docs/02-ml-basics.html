@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter: 02 Ml Basics - AI Learning for All</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        .nav a:hover {
+            background: #555;
+        }
+        .content {
+            padding: 20px;
+        }
+        .toc {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            margin-top: 40px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI Learning for All</h1>
+        <p>Lead Author: Farhana Yousuf</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#examples">Examples</a>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            
+            <h1 id="chapter-2-machine-learning-basics">Chapter 2: Machine Learning Basics</h1>
+<p><strong>Lead Author: Farhana Yousuf</strong></p>
+<h2 id="machine-learning-kya-hai-what-is-machine-learning">Machine Learning Kya Hai? (What is Machine Learning?)</h2>
+<p>Hello doston! Chapter 1 mein humne AI ke bare mein jaana. Ab hum Machine Learning (ML) ke andar jaate hain. Machine Learning woh technique hai jiske through computers "learn" karte hain - bina explicitly programmed kiye.</p>
+<p>Sochiye ke aap ek naya game khel rahe hain. Pehle aap rules nahi jaante, lekin har baar khel kar aap better hote jaate hain. Yeh "learning from experience" hai. Machine Learning mein bhi yahi hota hai - computers data se learn karte hain aur patterns find karte hain.</p>
+<h3 id="real-life-metaphor-learning-to-ride-a-bicycle">Real-Life Metaphor: Learning to Ride a Bicycle</h3>
+<p>Machine Learning ko bicycle sikhn jaise sochiye:</p>
+<ol>
+<li><strong>Pehle attempt</strong>: Aap girte hain, lekin samajhte hain ke balance important hai</li>
+<li><strong>Practice</strong>: Har baar thoda better hote hain</li>
+<li><strong>Mastery</strong>: Finally, aap smoothly ride karte hain</li>
+</ol>
+<p>Computer bhi aisa hi karta hai:
+- Data ko "experiences" ke tor pe use karta hai
+- Mistakes se learn karta hai
+- Better predictions karta hai</p>
+<h2 id="ml-ke-types-types-of-machine-learning">ML Ke Types (Types of Machine Learning)</h2>
+<p>Machine Learning ko teen main categories mein divide kiya jaata hai:</p>
+<h3 id="1-supervised-learning-supervised-learning">1. Supervised Learning (Supervised Learning)</h3>
+<p>Yeh jaise ek teacher-student relationship. Teacher (data) examples deta hai, aur student (model) learn karta hai.</p>
+<p><strong>Examples:</strong>
+- Email spam detection
+- House price prediction
+- Image recognition</p>
+<p><strong>Metaphor</strong>: Teacher jo examples ke saath sikhaata hai. Jaise math mein teacher equations solve karke dikhaata hai, phir students practice karte hain.</p>
+<h3 id="2-unsupervised-learning-unsupervised-learning">2. Unsupervised Learning (Unsupervised Learning)</h3>
+<p>Yeh jaise exploration - koi teacher nahi, sirf data hai aur computer khud patterns find karta hai.</p>
+<p><strong>Examples:</strong>
+- Customer segmentation
+- Anomaly detection
+- Topic modeling</p>
+<p><strong>Metaphor</strong>: Jungle mein explore karna. Aapko pata nahi ke kya milega, lekin aap patterns dekhte hain - jaise different types ke trees aur animals.</p>
+<h3 id="3-reinforcement-learning-reinforcement-learning">3. Reinforcement Learning (Reinforcement Learning)</h3>
+<p>Yeh jaise game khelna - trial aur error se learn karna.</p>
+<p><strong>Examples:</strong>
+- Game playing (Chess, Go)
+- Robot navigation
+- Recommendation systems</p>
+<p><strong>Metaphor</strong>: Dog ko treat se train karna. Good behavior pe reward, bad pe punishment.</p>
+<p>Is chapter mein hum supervised learning pe focus karenge, kyunki yeh sabse common hai.</p>
+<h2 id="linear-regression-ek-simple-example">Linear Regression: Ek Simple Example</h2>
+<p>Linear Regression sabse basic supervised learning algorithm hai. Yeh predict karta hai ke ek variable ka value kya hoga, based on dusre variables pe.</p>
+<p><strong>Real-Life Example</strong>: Aapke marks aur study hours ka relationship. Jyada study karoge, jyada marks mileinge (generally).</p>
+<h3 id="step-by-step-task-house-price-prediction">Step-by-Step Task: House Price Prediction</h3>
+<p>Hum ek simple model banayenge jo house price predict karega based on area.</p>
+<p><strong>Step 1: Data Collect Karo</strong>
+Pehle hume data chahiye. Yeh ek simple dataset hai:</p>
+<div class="codehilite"><pre><span></span><code>Area (sq ft) | Price ($)
+1000         | 200,000
+1500         | 300,000
+2000         | 400,000
+2500         | 500,000
+</code></pre></div>
+
+<p><strong>Step 2: Relationship Dekho</strong>
+Plot karne pe pata chalta hai ke price aur area ka linear relationship hai.</p>
+<p><strong>Step 3: Line Fit Karo</strong>
+Hum ek line find karte hain: Price = m * Area + b</p>
+<p><strong>Step 4: Predict Karo</strong>
+Naye area ke liye price calculate karo.</p>
+<h3 id="python-code-example">Python Code Example</h3>
+<p>Yeh code scikit-learn library use karta hai. Pehle install kar lijiye: <code>pip install scikit-learn matplotlib</code></p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Import libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+
+<span class="c1"># Sample data</span>
+<span class="n">areas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2500</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># X</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">200000</span><span class="p">,</span> <span class="mi">300000</span><span class="p">,</span> <span class="mi">400000</span><span class="p">,</span> <span class="mi">500000</span><span class="p">])</span>       <span class="c1"># y</span>
+
+<span class="c1"># Create model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+
+<span class="c1"># Train model</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">areas</span><span class="p">,</span> <span class="n">prices</span><span class="p">)</span>
+
+<span class="c1"># Make prediction</span>
+<span class="n">new_area</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1800</span><span class="p">]])</span>
+<span class="n">predicted_price</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_area</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;1800 sq ft house ka predicted price: $</span><span class="si">{</span><span class="n">predicted_price</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Plot the results</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">areas</span><span class="p">,</span> <span class="n">prices</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Actual data&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">areas</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">areas</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Linear regression line&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Area (sq ft)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Price ($)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;House Price Prediction&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+
+<p><strong>Output:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1800</span><span class="w"> </span><span class="n">sq</span><span class="w"> </span><span class="n">ft</span><span class="w"> </span><span class="n">house</span><span class="w"> </span><span class="n">ka</span><span class="w"> </span><span class="n">predicted</span><span class="w"> </span><span class="n">price</span><span class="p">:</span><span class="w"> </span><span class="err">$</span><span class="mf">360000</span>
+</code></pre></div>
+
+<h3 id="code-explanation">Code Explanation</h3>
+<ol>
+<li><strong>Import</strong>: Libraries load karte hain</li>
+<li><strong>Data</strong>: X (input) aur y (output) define karte hain</li>
+<li><strong>Model</strong>: LinearRegression object banate hain</li>
+<li><strong>Fit</strong>: Model ko data pe train karte hain</li>
+<li><strong>Predict</strong>: Naye data pe prediction karte hain</li>
+<li><strong>Plot</strong>: Results visualize karte hain</li>
+</ol>
+<h2 id="training-aur-testing">Training aur Testing</h2>
+<p>Machine Learning mein hum data ko do parts mein divide karte hain:</p>
+<h3 id="training-data">Training Data</h3>
+<ul>
+<li>Model ko train karne ke liye</li>
+<li>70-80% data</li>
+</ul>
+<h3 id="testing-data">Testing Data</h3>
+<ul>
+<li>Model ki performance check karne ke liye</li>
+<li>20-30% data</li>
+</ul>
+<p><strong>Kyuin important hai?</strong> Agar sirf training data pe test karenge, toh model "cheat" kar sakta hai. Testing data se pata chalta hai ke real world mein kaise perform karega.</p>
+<h2 id="model-evaluation">Model Evaluation</h2>
+<p>Model ki accuracy kaise measure karte hain?</p>
+<h3 id="common-metrics">Common Metrics</h3>
+<h4 id="mean-squared-error-mse">Mean Squared Error (MSE)</h4>
+<ul>
+<li>Predictions aur actual values ke differences ka square ka average</li>
+<li>Lower MSE better hai</li>
+</ul>
+<h4 id="r-squared-r2">R-squared (R²)</h4>
+<ul>
+<li>Model kitna variance explain karta hai (0-1)</li>
+<li>1.0 means perfect fit</li>
+</ul>
+<h3 id="overfitting-aur-underfitting">Overfitting aur Underfitting</h3>
+<p><strong>Overfitting</strong>: Model training data pe bahut accurate, lekin new data pe fail
+- Jaise student jo sirf textbook yaad karta hai, exam mein fail</p>
+<p><strong>Underfitting</strong>: Model na training na testing pe accurate
+- Jaise student jo kuch nahi padhta</p>
+<p><strong>Balanced Model</strong>: Good performance dono pe</p>
+<h2 id="common-algorithms">Common Algorithms</h2>
+<h3 id="regression-algorithms">Regression Algorithms</h3>
+<ul>
+<li>Linear Regression (continuous values)</li>
+<li>Polynomial Regression (non-linear relationships)</li>
+</ul>
+<h3 id="classification-algorithms">Classification Algorithms</h3>
+<ul>
+<li>Logistic Regression (yes/no predictions)</li>
+<li>Decision Trees (if-then rules)</li>
+<li>Random Forest (multiple decision trees)</li>
+</ul>
+<h3 id="clustering-algorithms">Clustering Algorithms</h3>
+<ul>
+<li>K-Means (groups banane)</li>
+<li>Hierarchical Clustering (tree structure)</li>
+</ul>
+<h2 id="practical-tips">Practical Tips</h2>
+<ol>
+<li><strong>Data Quality</strong>: Clean data use karo - missing values handle karo</li>
+<li><strong>Feature Selection</strong>: Important features choose karo</li>
+<li><strong>Scaling</strong>: Data ko same scale pe laao (normalization)</li>
+<li><strong>Cross-Validation</strong>: Multiple train-test splits use karo</li>
+<li><strong>Regularization</strong>: Overfitting prevent karne ke liye</li>
+</ol>
+<h2 id="summary">Summary</h2>
+<p>Is chapter mein humne:
+- Machine Learning ke basics samjhe
+- Supervised learning ka concept dekha
+- Linear regression ka practical example kiya
+- Model evaluation aur common problems dekhe</p>
+<p>Next chapter mein hum Neural Networks ke bare mein padhenge - jo brain jaise systems hain!</p>
+<h3 id="exercise">Exercise</h3>
+<ol>
+<li>Upar diye code ko modify karo aur different areas ke liye prices predict karo</li>
+<li>Apne college marks aur study hours ka data collect karo aur regression try karo</li>
+<li>K-means clustering ka research karo aur unsupervised learning ka example dekho</li>
+</ol>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 AI Learning for All. Built with SpecKit SDD.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Examples - AI Learning for All</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        .nav a:hover {
+            background: #555;
+        }
+        .content {
+            padding: 20px;
+        }
+        .toc {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            margin-top: 40px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI Learning for All</h1>
+        <p>Lead Author: Farhana Yousuf</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#examples">Examples</a>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            
+            <h1 id="code-examples">Code Examples</h1>
+<h2 id="available-examples">Available Examples</h2>
+<h3 id="1-neural-network-example">1. Neural Network Example</h3>
+<p>Basic neural network for MNIST digit classification.
+- <a href="examples/neural_network_example.py">Python Code</a>
+- <a href="examples/neural_network_example.ipynb">Jupyter Notebook</a></p>
+<h3 id="2-deep-learning-cnn-example">2. Deep Learning CNN Example</h3>
+<p>Convolutional Neural Network for MNIST classification.
+- <a href="examples/deep_learning_cnn_example.py">Python Code</a>
+- <a href="examples/deep_learning_cnn_example.ipynb">Jupyter Notebook</a></p>
+<h3 id="3-nlp-sentiment-analysis">3. NLP Sentiment Analysis</h3>
+<p>Movie review sentiment classification using TF-IDF and Logistic Regression.
+- <a href="examples/nlp_sentiment_example.py">Python Code</a>
+- <a href="examples/nlp_sentiment_example.ipynb">Jupyter Notebook</a></p>
+<h3 id="4-computer-vision-face-detection">4. Computer Vision Face Detection</h3>
+<p>Face detection using OpenCV Haar cascades.
+- <a href="examples/computer_vision_face_detection.py">Python Code</a>
+- <a href="examples/computer_vision_face_detection.py.ipynb">Jupyter Notebook</a></p>
+<h2 id="running-examples">Running Examples</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Install dependencies</span>
+pip<span class="w"> </span>install<span class="w"> </span>tensorflow<span class="w"> </span>scikit-learn<span class="w"> </span>nltk<span class="w"> </span>opencv-python<span class="w"> </span>matplotlib<span class="w"> </span>seaborn
+
+<span class="c1"># Run any example</span>
+python<span class="w"> </span>examples/neural_network_example.py
+
+<span class="c1"># Run tests</span>
+pytest<span class="w"> </span>examples/
+</code></pre></div>
+
+<h2 id="test-results">Test Results</h2>
+<p>All examples include comprehensive pytest tests ensuring code quality and correctness.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 AI Learning for All. Built with SpecKit SDD.</p>
+    </div>
+</body>
+</html>
