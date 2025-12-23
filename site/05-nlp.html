@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter: 05 Nlp - AI Learning for All</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        .nav a:hover {
+            background: #555;
+        }
+        .content {
+            padding: 20px;
+        }
+        .toc {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            margin-top: 40px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI Learning for All</h1>
+        <p>Lead Author: Farhana Yousuf</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#examples">Examples</a>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            
+            <h1 id="natural-language-processing-conversation-ki-zuban">Natural Language Processing: Conversation ki Zuban</h1>
+<p><strong>Lead Author: Farhana Yousuf</strong></p>
+<h2 id="introduction">Introduction</h2>
+<p>NLP ko humain conversation ki tarah samajhte hain. Just like humain ek dusre se baat karte hain, understand karte hain, aur respond karte hain, similarly NLP models text ko read karte hain, meaning extract karte hain, aur useful information provide karte hain. Yeh field AI mein bahut important hai kyunki humain language ka use karte hain communication ke liye.</p>
+<p>Imagine aapke dost se baat kar rahe hain: woh kya keh raha hai, kya feel kar raha hai, kya intent hai. NLP bhi aise hi text ko analyze karta hai - sentiment, intent, aur meaning ko samajhta hai.</p>
+<h2 id="kya-hai-nlp">Kya hai NLP?</h2>
+<p>Natural Language Processing ek AI field hai jo humain language ko machines ke liye understandable banata hai. Yeh multiple tasks include karta hai:</p>
+<ul>
+<li><strong>Text Classification</strong>: Text ko categories mein divide karna</li>
+<li><strong>Sentiment Analysis</strong>: Text ka mood ya feeling determine karna</li>
+<li><strong>Named Entity Recognition</strong>: Names, places, dates extract karna</li>
+<li><strong>Machine Translation</strong>: Ek language se dusri mein translate karna</li>
+<li><strong>Question Answering</strong>: Questions ka jawab dena</li>
+</ul>
+<p>NLP mein traditional aur modern approaches hote hain. Traditional mein rule-based systems, modern mein machine learning aur deep learning.</p>
+<h2 id="step-by-step-task-sentiment-analysis-banao">Step-by-Step Task: Sentiment Analysis banao</h2>
+<p>Aaj hum scikit-learn ka use karke ek sentiment analysis model banaenge jo text ko positive ya negative classify karega. Yeh movie reviews ka use karega.</p>
+<h3 id="step-1-libraries-import-karo-aur-data-load-karo">Step 1: Libraries import karo aur data load karo</h3>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">movie_reviews</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">f1_score</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="c1"># NLTK data download karo</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;movie_reviews&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Movie reviews data load karo</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">list</span><span class="p">(</span><span class="n">movie_reviews</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="n">fileid</span><span class="p">)),</span> <span class="n">category</span><span class="p">)</span>
+             <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">movie_reviews</span><span class="o">.</span><span class="n">categories</span><span class="p">()</span>
+             <span class="k">for</span> <span class="n">fileid</span> <span class="ow">in</span> <span class="n">movie_reviews</span><span class="o">.</span><span class="n">fileids</span><span class="p">(</span><span class="n">category</span><span class="p">)]</span>
+
+<span class="c1"># Data shuffle karo</span>
+<span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+
+<span class="c1"># Features aur labels separate karo</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="k">for</span> <span class="n">words</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">documents</span><span class="p">]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">label</span> <span class="k">for</span> <span class="n">words</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">documents</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total reviews: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">texts</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Positive reviews: </span><span class="si">{</span><span class="n">labels</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">&#39;pos&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Negative reviews: </span><span class="si">{</span><span class="n">labels</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">&#39;neg&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="step-2-data-preprocess-karo">Step 2: Data preprocess karo</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># TF-IDF vectorizer banao</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_words</span><span class="o">=</span><span class="s1">&#39;english&#39;</span><span class="p">)</span>
+
+<span class="c1"># Text ko vectors mein convert karo</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">texts</span><span class="p">)</span>
+
+<span class="c1"># Labels ko binary mein convert karo (pos=1, neg=0)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="k">if</span> <span class="n">label</span> <span class="o">==</span> <span class="s1">&#39;pos&#39;</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Feature matrix shape: </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="step-3-model-train-karo">Step 3: Model train karo</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Data ko train aur test mein split karo</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># Logistic Regression model banao</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Model ko train karo</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model trained successfully!&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="step-4-model-evaluate-karo">Step 4: Model evaluate karo</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Test data par predictions karo</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Classification report generate karo</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Negative&#39;</span><span class="p">,</span> <span class="s1">&#39;Positive&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Classification Report:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+
+<span class="c1"># F1 score calculate karo</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s1">&#39;weighted&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Weighted F1 Score: </span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Check if F1 &gt; 0.7</span>
+<span class="k">if</span> <span class="n">f1</span> <span class="o">&gt;</span> <span class="mf">0.7</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✅ F1 score requirement met (&gt;0.7)&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;❌ F1 score requirement not met&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="step-5-sample-predictions-dekho">Step 5: Sample predictions dekho</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Sample reviews par test karo</span>
+<span class="n">sample_reviews</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;This movie was absolutely amazing! Great acting and wonderful story.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Terrible movie. Waste of time and money. Don&#39;t watch it.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;It was okay, nothing special but not bad either.&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;Outstanding performance by the lead actor. Highly recommended!&quot;</span>
+<span class="p">]</span>
+
+<span class="c1"># Sample reviews ko vectorize karo</span>
+<span class="n">sample_vectors</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">sample_reviews</span><span class="p">)</span>
+
+<span class="c1"># Predictions karo</span>
+<span class="n">sample_predictions</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">sample_vectors</span><span class="p">)</span>
+<span class="n">sample_probabilities</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">sample_vectors</span><span class="p">)</span>
+
+<span class="c1"># Results display karo</span>
+<span class="k">for</span> <span class="n">review</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">prob</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sample_reviews</span><span class="p">,</span> <span class="n">sample_predictions</span><span class="p">,</span> <span class="n">sample_probabilities</span><span class="p">):</span>
+    <span class="n">sentiment</span> <span class="o">=</span> <span class="s2">&quot;Positive&quot;</span> <span class="k">if</span> <span class="n">pred</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">&quot;Negative&quot;</span>
+    <span class="n">confidence</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">prob</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Review: </span><span class="si">{</span><span class="n">review</span><span class="p">[:</span><span class="mi">50</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sentiment: </span><span class="si">{</span><span class="n">sentiment</span><span class="si">}</span><span class="s2"> (Confidence: </span><span class="si">{</span><span class="n">confidence</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="performance-metrics">Performance Metrics</h2>
+<p>NLP models ki performance measure karne ke liye hum use karte hain:</p>
+<ul>
+<li><strong>Accuracy</strong>: Correct predictions ka percentage</li>
+<li><strong>Precision</strong>: Positive predictions mein kitne sach much correct</li>
+<li><strong>Recall</strong>: Actual positives mein kitne correctly identified</li>
+<li><strong>F1-Score</strong>: Precision aur recall ka harmonic mean</li>
+</ul>
+<p>Is task mein humne sentiment analysis model banaya jo movie reviews ko classify karta hai. F1 score &gt;0.7 achieve karne se pata chalta hai ki model reliable hai.</p>
+<h2 id="kya-seekha">Kya seekha?</h2>
+<p>Is chapter mein aapne dekha:
+- NLP ka conversation metaphor
+- Text preprocessing aur feature extraction
+- Sentiment analysis ka implementation
+- Model evaluation techniques</p>
+<p>NLP modern AI applications ka backbone hai - chatbots, translation, content analysis sab mein use hota hai. Next chapter mein computer vision ke baare mein padhenge.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 AI Learning for All. Built with SpecKit SDD.</p>
+    </div>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Chapter 2: Machine Learning Basics
 
+**Lead Author: Farhana Yousuf**
+
 ## Machine Learning Kya Hai? (What is Machine Learning?)
 
 Hello doston! Chapter 1 mein humne AI ke bare mein jaana. Ab hum Machine Learning (ML) ke andar jaate hain. Machine Learning woh technique hai jiske through computers "learn" karte hain - bina explicitly programmed kiye.

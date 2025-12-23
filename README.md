@@ -1,5 +1,7 @@
 # AI Learning for All
 
+**Lead Author: Farhana Yousuf**
+
 A comprehensive guide to Artificial Intelligence concepts explained with real-life metaphors, step-by-step practical tasks, and accurate technical information. Written in a friendly Urdu-English mix for accessibility.
 
 ## About

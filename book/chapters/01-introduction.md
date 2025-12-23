@@ -1,5 +1,7 @@
 # Chapter 1: Introduction to Artificial Intelligence
 
+**Lead Author: Farhana Yousuf**
+
 ## AI Kya Hai? (What is AI?)
 
 Hello doston! Welcome to "AI Learning for All" - ek aisi kitab jo Artificial Intelligence ko aasan aur mazedaar bana deti hai. Agar aap soch rahe hain ke AI sirf sci-fi movies mein hoti hai, toh galat hain! AI hamare daily life mein everywhere hai - aapke phone ke camera se lekar online shopping recommendations tak.

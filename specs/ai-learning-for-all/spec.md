@@ -1,5 +1,7 @@
 # AI Learning for All - Spec
 
+**Lead Author: Farhana Yousuf**
+
 ## Overview
 Create a comprehensive AI learning book that makes complex AI concepts accessible to everyone through friendly Urdu-English mix, real-life metaphors, step-by-step practical tasks, and accurate up-to-date technical information.
 

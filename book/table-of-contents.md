@@ -1,3 +1,7 @@
+# AI Learning for All
+
+**Lead Author: Farhana Yousuf**
+
 # Table of Contents - AI Learning for All
 
 ## Overview
