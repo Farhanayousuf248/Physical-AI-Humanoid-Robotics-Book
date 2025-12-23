@@ -1,131 +1,166 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Examples - AI Learning for All</title>
+    <title>Physical-AI-Humanoid-Robotics-Book</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/turn.js@4/turn.min.js"></script>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
             margin: 0;
             padding: 0;
-            background-color: #f5f5f5;
-            direction: rtl;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
         }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+        #flipbook {
+            width: 800px;
+            height: 600px;
+            margin: 50px auto;
+        }
+        .page {
             background: white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             padding: 20px;
+            box-sizing: border-box;
+        }
+        .cover {
+            background: navy;
+            color: white;
+            font-size: 2em;
             text-align: center;
-            margin-bottom: 30px;
-        }
-        .nav {
-            background: #333;
-            padding: 10px;
-            margin-bottom: 20px;
-        }
-        .nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            padding: 5px 10px;
-            border-radius: 3px;
-        }
-        .nav a:hover {
-            background: #555;
-        }
-        .content {
-            padding: 20px;
         }
         .toc {
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
+            text-align: left;
+            width: 100%;
         }
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background: #333;
-            color: white;
-            margin-top: 40px;
+        .chapter {
+            text-align: left;
+            width: 100%;
         }
-        code {
-            background: #f4f4f4;
-            padding: 2px 4px;
-            border-radius: 3px;
+        h1, h2, h3 {
+            margin-top: 0;
         }
-        pre {
-            background: #f4f4f4;
-            padding: 15px;
-            border-radius: 5px;
-            overflow-x: auto;
-        }
-        img {
-            max-width: 100%;
-            height: auto;
+        ul {
+            padding-left: 20px;
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>AI Learning for All</h1>
-        <p>Lead Author: Farhana Yousuf</p>
-    </div>
-
-    <div class="nav">
-        <a href="index.html">Home</a>
-        <a href="#chapters">Chapters</a>
-        <a href="#examples">Examples</a>
-    </div>
-
-    <div class="container">
-        <div class="content">
-            
-            <h1 id="code-examples">Code Examples</h1>
-<h2 id="available-examples">Available Examples</h2>
-<h3 id="1-neural-network-example">1. Neural Network Example</h3>
-<p>Basic neural network for MNIST digit classification.
-- <a href="examples/neural_network_example.py">Python Code</a>
-- <a href="examples/neural_network_example.ipynb">Jupyter Notebook</a></p>
-<h3 id="2-deep-learning-cnn-example">2. Deep Learning CNN Example</h3>
-<p>Convolutional Neural Network for MNIST classification.
-- <a href="examples/deep_learning_cnn_example.py">Python Code</a>
-- <a href="examples/deep_learning_cnn_example.ipynb">Jupyter Notebook</a></p>
-<h3 id="3-nlp-sentiment-analysis">3. NLP Sentiment Analysis</h3>
-<p>Movie review sentiment classification using TF-IDF and Logistic Regression.
-- <a href="examples/nlp_sentiment_example.py">Python Code</a>
-- <a href="examples/nlp_sentiment_example.ipynb">Jupyter Notebook</a></p>
-<h3 id="4-computer-vision-face-detection">4. Computer Vision Face Detection</h3>
-<p>Face detection using OpenCV Haar cascades.
-- <a href="examples/computer_vision_face_detection.py">Python Code</a>
-- <a href="examples/computer_vision_face_detection.py.ipynb">Jupyter Notebook</a></p>
-<h2 id="running-examples">Running Examples</h2>
-<div class="codehilite"><pre><span></span><code><span class="c1"># Install dependencies</span>
-pip<span class="w"> </span>install<span class="w"> </span>tensorflow<span class="w"> </span>scikit-learn<span class="w"> </span>nltk<span class="w"> </span>opencv-python<span class="w"> </span>matplotlib<span class="w"> </span>seaborn
-
-<span class="c1"># Run any example</span>
-python<span class="w"> </span>examples/neural_network_example.py
-
-<span class="c1"># Run tests</span>
-pytest<span class="w"> </span>examples/
-</code></pre></div>
-
-<h2 id="test-results">Test Results</h2>
-<p>All examples include comprehensive pytest tests ensuring code quality and correctness.</p>
+    <div id="flipbook">
+        <!-- Cover -->
+        <div class="page cover">
+            <h1>Physical-AI-Humanoid-Robotics-Book</h1>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="page toc">
+            <h2>Table of Contents</h2>
+            <h3>Chapter 1: Introduction to Humanoid Robotics</h3>
+            <ul>
+                <li>What is a humanoid robot?</li>
+                <li>History and evolution of robotics</li>
+                <li>Applications and future prospects</li>
+                <li>Overview of AI integration</li>
+                <li>Safety considerations</li>
+            </ul>
+            <h3>Chapter 2: Mechanical Design Fundamentals</h3>
+            <ul>
+                <li>Robot kinematics and dynamics</li>
+                <li>Joint design and actuation</li>
+                <li>Material selection and structural integrity</li>
+                <li>Balance and stability systems</li>
+                <li>Power distribution and management</li>
+            </ul>
+            <h3>Chapter 3: Sensor Integration and Data Processing</h3>
+            <ul>
+                <li>Sensor types and selection</li>
+                <li>Data acquisition and preprocessing</li>
+                <li>Real-time signal processing</li>
+                <li>Sensor fusion techniques</li>
+                <li>Calibration and accuracy optimization</li>
+            </ul>
+        </div>
+        
+        <!-- Chapter 4 -->
+        <div class="page chapter">
+            <h2>Chapter 4: Computer Vision for Robotics</h2>
+            <ul>
+                <li>Camera systems and image processing</li>
+                <li>Object detection and recognition</li>
+                <li>Depth sensing and 3D mapping</li>
+                <li>Navigation and obstacle avoidance</li>
+                <li>Human pose estimation</li>
+            </ul>
+        </div>
+        
+        <!-- Chapter 5 -->
+        <div class="page chapter">
+            <h2>Chapter 5: AI and Machine Learning Integration</h2>
+            <ul>
+                <li>Machine learning for robot control</li>
+                <li>Reinforcement learning for behavior</li>
+                <li>Neural networks for decision making</li>
+                <li>Training data collection and labeling</li>
+                <li>Model optimization and deployment</li>
+            </ul>
+        </div>
+        
+        <!-- Chapter 6 -->
+        <div class="page chapter">
+            <h2>Chapter 6: Natural Language Processing for Interaction</h2>
+            <ul>
+                <li>Speech recognition systems</li>
+                <li>Intent understanding and dialogue</li>
+                <li>Voice synthesis and expression</li>
+                <li>Multi-modal communication</li>
+                <li>Personality and emotional responses</li>
+            </ul>
+        </div>
+        
+        <!-- Chapter 7 -->
+        <div class="page chapter">
+            <h2>Chapter 7: Control Systems and Real-time Operation</h2>
+            <ul>
+                <li>PID controllers and advanced control</li>
+                <li>Trajectory planning and execution</li>
+                <li>Multi-task coordination</li>
+                <li>Real-time operating systems</li>
+                <li>Performance optimization</li>
+            </ul>
+        </div>
+        
+        <!-- Chapter 8 -->
+        <div class="page chapter">
+            <h2>Chapter 8: Safety, Ethics, and Future Directions</h2>
+            <ul>
+                <li>Robot safety standards and protocols</li>
+                <li>Ethical considerations in AI robotics</li>
+                <li>Legal and regulatory frameworks</li>
+                <li>Future trends and research directions</li>
+                <li>Building a robotics community</li>
+            </ul>
+        </div>
+        
+        <!-- Back Cover -->
+        <div class="page cover">
+            <h1>End of Book</h1>
+            <p>Thank you for reading!</p>
         </div>
     </div>
 
-    <div class="footer">
-        <p>&copy; 2025 AI Learning for All. Built with SpecKit SDD.</p>
-    </div>
+    <script>
+        $(document).ready(function() {
+            $("#flipbook").turn({
+                width: 800,
+                height: 600,
+                autoCenter: true
+            });
+        });
+    </script>
 </body>
 </html>
